@@ -104,7 +104,7 @@
     <div id="listaCupons"></div>
   </section>
 
-  <nav class="redes" id="redes" aria-label="Redes sociais"></nav>
+  <div style="height:34px"></div>
 </div>
 <div class="aviso" id="aviso" role="status"></div>
 
@@ -159,7 +159,6 @@ function avisar(t) { const a = $('aviso'); a.textContent = t; a.classList.add('a
 
 $('btEmail').href = `mailto:${EMAIL}?subject=${encodeURIComponent('Proposta de parceria UGC')}&body=${encodeURIComponent('Olá, Débora! Vi seu link na bio e quero conversar sobre uma parceria de UGC.\n\nMarca:\nProduto:\nPrazo:')}`;
 $('btWhats').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Olá, Débora! Vi seu link na bio e quero conversar sobre UGC para a minha marca.')}`;
-$('redes').innerHTML = REDES.map((r) => `<a href="${r.link}" target="_blank" rel="noopener" aria-label="${esc(r.nome)}"><svg viewBox="0 0 24 24" aria-hidden="true">${r.svg}</svg></a>`).join('');
 </script>
 <script>window.goatcounter = { path: (p) => location.host + p };</script>
 <script data-goatcounter="https://deboradominique.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
