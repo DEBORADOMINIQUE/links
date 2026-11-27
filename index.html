@@ -26,14 +26,18 @@
   html { scroll-behavior: smooth; }
   body { margin: 0; font-family: var(--corpo); color: var(--texto); background: var(--marrom); -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
+  body::before { content: ""; position: fixed; inset: -40px; z-index: -1; background: url(img/cards/topo-fundo.jpg) center 30% / cover; filter: blur(28px) brightness(.6) saturate(1.1); }
+  @media (min-width: 481px) { .pagina { box-shadow: 0 0 60px rgba(0, 0, 0, .5); } }
   .pagina { max-width: 480px; margin: 0 auto; background: linear-gradient(180deg, #3a241c 0%, var(--marrom) 40%); min-height: 100svh; }
 
   /* Topo: foto grande, nome por cima */
-  .topo { position: relative; height: 440px; overflow: hidden; }
-  .topo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; display: block; }
-  .topo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(42, 26, 20, 0) 45%, rgba(42, 26, 20, .65) 75%, var(--marrom) 100%); }
-  .topo-texto { position: absolute; left: 0; right: 0; bottom: 22px; z-index: 1; text-align: center; color: var(--creme-claro); padding: 0 20px; }
-  .topo h1 { font-family: var(--titulo); font-weight: 600; font-size: 2.3rem; margin: 0; line-height: 1.05; }
+  .topo { position: relative; height: 100svh; min-height: 560px; max-height: 900px; overflow: hidden; }
+  .topo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+  .topo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(42, 26, 20, 0) 55%, rgba(42, 26, 20, .6) 80%, var(--marrom) 100%); }
+  .rolar { position: absolute; z-index: 1; left: 50%; bottom: 8px; transform: translateX(-50%); color: var(--dourado); font-size: 1.1rem; animation: descer 1.8s ease-in-out infinite; }
+  @keyframes descer { 50% { transform: translate(-50%, 6px); } }
+  .topo-texto { position: absolute; left: 0; right: 0; bottom: 34px; z-index: 1; text-align: center; color: var(--creme-claro); padding: 0 20px; }
+  .topo h1 { font-family: var(--titulo); font-weight: 600; font-size: 2.5rem; margin: 0; line-height: 1.05; }
   .topo p { margin: 8px 0 0; font-size: .8rem; letter-spacing: .24em; text-transform: uppercase; color: var(--dourado); font-weight: 600; }
 
   /* Cartões grandes com foto */
@@ -76,11 +80,12 @@
 <body>
 <div class="pagina">
   <header class="topo">
-    <img src="img/cards/capa-nova.jpg" alt="Débora Dominique sentada numa poltrona, olhando para a câmera">
+    <img src="img/cards/topo.jpg" alt="Débora Dominique sentada numa poltrona, de blusa verde e calça branca">
     <div class="topo-texto">
       <h1>Débora Dominique</h1>
       <p>UGC Creator · BH</p>
     </div>
+    <a class="rolar" href="#cartoes" aria-label="Ver os links">⌄</a>
   </header>
 
   <main class="cartoes" id="cartoes"></main>
