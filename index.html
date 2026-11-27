@@ -40,14 +40,16 @@
   .cartoes { display: grid; gap: 14px; padding: 6px 16px 10px; }
   .cartao { position: relative; display: block; height: 150px; border-radius: 22px; overflow: hidden; background: var(--creme-claro); box-shadow: 0 16px 30px -18px rgba(0, 0, 0, .7); transition: transform .2s; }
   .cartao:active, .cartao:hover { transform: scale(.985); }
-  .cartao img { position: absolute; top: 0; right: 0; width: 46%; height: 100%; object-fit: cover; }
-  .cartao::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--creme-claro) 0%, var(--creme-claro) 50%, rgba(247, 240, 225, 0) 72%); }
-  .cartao-texto { position: absolute; z-index: 2; left: 22px; top: 0; bottom: 0; width: 60%; display: flex; flex-direction: column; justify-content: center; }
+  .cartao img { position: absolute; top: 0; right: 0; width: 62%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.4) 18%, #000 45%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.4) 18%, #000 45%); }
+  .cartao::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(247, 240, 225, .9) 0%, rgba(247, 240, 225, .55) 40%, rgba(247, 240, 225, 0) 62%); }
+  .cartao-texto { position: absolute; z-index: 2; left: 22px; top: 0; bottom: 0; width: 52%; display: flex; flex-direction: column; justify-content: center; }
+  @media (max-width: 439px) { .cartao h2 { font-size: 1.35rem; } .cartao.principal h2 { font-size: 1.5rem; } .cartao p { font-size: .8rem; } .cartao .seta { font-size: .66rem; letter-spacing: .1em; } .cartao-texto { width: 54%; } }
+  @media (min-width: 440px) { .cartao img { width: 56%; } .cartao-texto { width: 50%; } }
   .cartao h2 { font-family: var(--titulo); font-weight: 600; font-size: 1.55rem; line-height: 1.1; margin: 0 0 6px; color: var(--texto); }
   .cartao p { margin: 0; font-size: .86rem; line-height: 1.4; color: var(--suave); }
   .cartao .seta { display: inline-block; margin-top: 10px; font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--vinho); }
   .cartao.principal { background: var(--vinho); height: 170px; }
-  .cartao.principal::before { background: linear-gradient(90deg, var(--vinho) 0%, var(--vinho) 50%, rgba(110, 20, 35, 0) 72%); }
+  .cartao.principal::before { background: linear-gradient(90deg, rgba(110, 20, 35, .9) 0%, rgba(110, 20, 35, .55) 40%, rgba(110, 20, 35, 0) 62%); }
   .cartao.principal h2 { color: var(--creme-claro); font-size: 1.75rem; }
   .cartao.principal p { color: rgba(247, 240, 225, .85); }
   .cartao.principal .seta { color: var(--dourado); }
@@ -103,9 +105,9 @@ const EMAIL = 'contato@deboradominique.com';
 // Cartões grandes (na ordem). foto: arquivo em img/cards | foco: enquadramento da foto
 const CARTOES = [
   { principal: true, titulo: 'Meu portfólio UGC', texto: 'Vídeos, resultados e pacotes para a sua marca.', seta: 'Ver portfólio', link: 'https://deboradominique.com', foto: 'img/cards/ugc-natureface.jpg', foco: '50% 18%' },
-  { titulo: 'Pedir orçamento', texto: 'Me chama no WhatsApp e me conta sobre a sua marca.', seta: 'Chamar no WhatsApp', link: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Olá, Débora! Vi seu link na bio e quero conversar sobre UGC para a minha marca.')}`, foto: 'img/cards/caneca.jpg', foco: '50% 30%' },
+  { titulo: 'Pedir orçamento', texto: 'Me chama no WhatsApp e me conta sobre a sua marca.', seta: 'Chamar no Whats', link: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Olá, Débora! Vi seu link na bio e quero conversar sobre UGC para a minha marca.')}`, foto: 'img/cards/caneca.jpg', foco: '50% 30%' },
   { titulo: 'Meus cupons', texto: 'Desconto nas marcas que eu uso de verdade.', seta: 'Ver cupons', link: '#cupons', foto: 'img/cards/kaisan.jpg', foco: '50% 0%' },
-  { titulo: 'Meu YouTube', texto: 'Vida Real de Tudo Um Pouco: bastidores e rotina.', seta: 'Assistir', link: 'https://www.youtube.com/@deboradominiques', foto: 'img/cards/notebook.jpg', foco: '40% 30%' }
+  { titulo: 'Meu YouTube', texto: 'Vida Real de Tudo Um Pouco: bastidores e rotina.', seta: 'Assistir', link: 'https://www.youtube.com/@deboradominiques', foto: 'img/cards/youtube.jpg', foco: '50% 52%' }
 ];
 
 const CUPONS = [
