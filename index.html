@@ -150,6 +150,11 @@ $('listaCupons').addEventListener('click', (e) => {
 });
 function avisar(t) { const a = $('aviso'); a.textContent = t; a.classList.add('ativo'); clearTimeout(a._t); a._t = setTimeout(() => a.classList.remove('ativo'), 2200); }
 
+// 1 segundo depois de abrir, a página sobe um pouco sozinha para mostrar os cartões
+setTimeout(() => {
+  if (scrollY > 10 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  scrollTo({ top: Math.round(innerHeight * 0.32), behavior: 'smooth' });
+}, 1000);
 $('redes').innerHTML = REDES.map((r) => `<a href="${r.link}" target="_blank" rel="noopener" aria-label="${esc(r.nome)}"><svg viewBox="0 0 24 24" aria-hidden="true">${r.svg}</svg></a>`).join('');
 </script>
 <script>window.goatcounter = { path: (p) => location.host + p };</script>
