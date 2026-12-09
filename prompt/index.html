@@ -40,7 +40,11 @@
   .copiar:active { transform: scale(.98); }
   .copiar.ok { background: #e9dcc0; }
   .caixa { margin-top: 16px; background: var(--creme-claro); color: var(--texto); border-radius: 18px; padding: 18px 16px; white-space: pre-wrap; font-size: .88rem; line-height: 1.55; overflow-wrap: anywhere; }
-  .caixa mark { background: #f0d9a8; color: var(--texto); border-radius: 4px; padding: 0 2px; }
+  .caixa textarea { display: block; width: 100%; margin: 4px 0 8px; padding: 9px 11px; border: 1.5px solid var(--dourado); border-radius: 10px; background: #fbf1d9; color: var(--texto); font: 500 16px/1.4 var(--corpo); resize: none; overflow: hidden; }
+  .caixa textarea::placeholder { color: #8a7360; font-weight: 400; }
+  .caixa textarea:focus { outline: none; border-color: var(--vinho); background: #fff; box-shadow: 0 0 0 3px rgba(110, 20, 35, .15); }
+  .caixa textarea.cheio { background: #fff; }
+  .copiar.baixo { position: static; margin-top: 16px; }
   .rodape { margin-top: 26px; text-align: center; font-size: .85rem; color: #d8c8ab; line-height: 1.5; }
 </style>
 </head>
@@ -55,9 +59,9 @@
   <p class="sub">Uma estrategista de conteúdo para criadoras UGC, de graça, no seu celular.</p>
 
   <ol class="passos">
-    <li>Toque em “Copiar prompt”.</li>
+    <li>Preencha os campos amarelos com as suas informações, aqui mesmo.</li>
+    <li>Toque em “Copiar prompt”: ele já vai com tudo que você digitou.</li>
     <li>Abra a IA que você usa (ChatGPT, Claude, Gemini) e cole.</li>
-    <li>Troque o que está entre [colchetes] pelas suas informações.</li>
     <li>Mande junto prints do seu perfil (bio, grade e alguns Reels). A IA não entra no seu Instagram sozinha.</li>
   </ol>
 
@@ -84,25 +88,52 @@ Analise e me entregue, nesta ordem:
 
 Regras: fale em português brasileiro, em linguagem simples. Nada de conselho genérico: cada recomendação precisa dizer o que fazer, como fazer e por quê. Termine me fazendo no máximo 3 perguntas que vão deixar a próxima análise ainda melhor.</div>
 
+  <button type="button" class="copiar baixo" data-copiar>📋 Copiar prompt</button>
+
   <p class="rodape">Gostou? Me marca nos stories com o resultado 💛<br><a href="/">Voltar para os meus links</a></p>
 </main>
 <script>
-  // Destaca os [colchetes] para a seguidora ver o que precisa trocar (o texto copiado continua igual)
+  // Cada [colchete] vira um campo para a seguidora digitar ali mesmo.
+  // Ao copiar, o que ela digitou entra no lugar; campo vazio continua com o [colchete] original.
   const caixa = document.getElementById('prompt');
-  const textoOriginal = caixa.textContent;
-  caixa.innerHTML = textoOriginal.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])).replace(/\[[^\]]+\]/g, m => '<mark>' + m + '</mark>');
-  const botao = document.getElementById('copiar');
-  function avisar(txt) { botao.textContent = txt; botao.classList.add('ok'); setTimeout(() => { botao.textContent = '📋 Copiar prompt'; botao.classList.remove('ok'); }, 2500); }
-  function copiarAntigo() {
-    const t = document.createElement('textarea'); t.value = textoOriginal; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+  const original = caixa.textContent;
+  const partes = original.split(/(\[[^\]]+\])/);
+  caixa.textContent = '';
+  const ajustar = (t) => { const vazio = !t.value; if (vazio) t.value = t.placeholder; t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; if (vazio) t.value = ''; t.classList.toggle('cheio', !vazio && !!t.value.trim()); };
+  partes.forEach(p => {
+    if (/^\[[^\]]+\]$/.test(p)) {
+      const t = document.createElement('textarea');
+      t.rows = 1; t.dataset.original = p; t.placeholder = p.slice(1, -1); t.setAttribute('aria-label', p.slice(1, -1));
+      t.addEventListener('input', () => ajustar(t));
+      t.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
+      caixa.appendChild(t);
+    } else caixa.appendChild(document.createTextNode(p.replace(/^ ?\n/, '').replace(/ $/, '')));
+  });
+  const campos = [...caixa.querySelectorAll('textarea')];
+  requestAnimationFrame(() => campos.forEach(ajustar));
+  window.addEventListener('load', () => campos.forEach(ajustar));
+  if (document.fonts) document.fonts.ready.then(() => campos.forEach(ajustar));
+  window.addEventListener('resize', () => campos.forEach(ajustar));
+  const montar = () => partes.map(p => {
+    if (!/^\[[^\]]+\]$/.test(p)) return p;
+    const c = campos.find(x => x.dataset.original === p && !x.dataset.usado); c.dataset.usado = '1';
+    return c.value.trim() || p;
+  }).join('');
+  const textoFinal = () => { campos.forEach(c => delete c.dataset.usado); return montar(); };
+  const botoes = [document.getElementById('copiar'), ...document.querySelectorAll('[data-copiar]')];
+  function avisar(txt) { botoes.forEach(b => { b.textContent = txt; b.classList.add('ok'); }); setTimeout(() => botoes.forEach(b => { b.textContent = '📋 Copiar prompt'; b.classList.remove('ok'); }), 2500); }
+  function copiarAntigo(texto) {
+    const t = document.createElement('textarea'); t.value = texto; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
     document.body.appendChild(t); t.select(); t.setSelectionRange(0, t.value.length);
     let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
     document.body.removeChild(t); return ok;
   }
-  botao.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(textoOriginal); avisar('✅ Copiado! Agora cole na IA'); }
-    catch (e) { avisar(copiarAntigo() ? '✅ Copiado! Agora cole na IA' : 'Segure o texto abaixo para copiar'); }
-  });
+  botoes.forEach(b => b.addEventListener('click', async () => {
+    const texto = textoFinal();
+    try { await navigator.clipboard.writeText(texto); avisar('✅ Copiado! Agora cole na IA'); }
+    catch (e) { avisar(copiarAntigo(texto) ? '✅ Copiado! Agora cole na IA' : 'Não consegui copiar, tente de novo'); }
+  }));
+  window.__textoFinal = textoFinal;
 </script>
 </body>
 </html>
