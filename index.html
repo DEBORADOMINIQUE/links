@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Débora Dominique | Links</title>
-<meta name="description" content="Débora Dominique, UGC Creator em Belo Horizonte. Portfólio, orçamento e cupons em um só lugar.">
-<meta property="og:title" content="Débora Dominique | UGC Creator">
+<title>Débora Dominique | Criadora UGC</title>
+<meta name="description" content="Débora Dominique, criadora UGC em Belo Horizonte. Portfólio, orçamento e cupons em um só lugar.">
+<meta property="og:title" content="Débora Dominique | Criadora UGC">
 <meta property="og:description" content="Portfólio, orçamento e cupons em um só lugar.">
 <meta property="og:image" content="https://deboradominique.com/img/og-2026.jpg">
 <meta property="og:url" content="https://deboradominique.com.br/">
@@ -45,6 +45,10 @@
   .contatos a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: rgba(247, 240, 225, .12); border: 1px solid rgba(201, 168, 106, .55); backdrop-filter: blur(6px); color: var(--creme-claro); font-size: .82rem; font-weight: 600; letter-spacing: .04em; transition: background .2s; }
   .contatos a:hover, .contatos a:active { background: rgba(201, 168, 106, .28); }
   .contatos svg { width: 17px; height: 17px; fill: var(--dourado); }
+  @media (max-width: 400px) { .contatos { gap: 8px; } .contatos a { padding: 9px 12px; } }
+  .topo-texto .quem { display: block; margin-top: 6px; font-size: .92rem; color: var(--creme-claro); opacity: .92; }
+  .cupons { scroll-margin-top: 12px; }
+  .cupom-info small { display: block; font-size: .78rem; color: rgba(247, 240, 225, .75); line-height: 1.35; margin-top: 1px; }
 
   /* Cartões grandes com foto */
   .cartoes { display: grid; gap: 14px; padding: 6px 16px 10px; }
@@ -89,10 +93,12 @@
     <img src="img/cards/topo.jpg" alt="Débora Dominique sentada numa poltrona, de blusa verde e calça branca">
     <div class="topo-texto">
       <h1>Débora Dominique</h1>
-      <p>UGC Creator · BH</p>
+      <p>Criadora UGC · Belo Horizonte</p>
+      <span class="quem">Beleza, casa e rotina real para marcas.</span>
       <div class="contatos">
         <a id="btEmail" target="_blank" rel="noopener" aria-label="Enviar e-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.4 7H4v.6l8 5.6 8-5.6V7h-.4L12 12.2z"/></svg><span>E-mail</span></a>
         <a id="btWhats" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>WhatsApp</span></a>
+        <a href="#cupons" class="ir-cupons" aria-label="Ver meus cupons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 11.6 12.4 2.6A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 .6 1.4l9 9a2 2 0 0 0 2.8 0l7-7a2 2 0 0 0 0-2.8zM6.5 8A1.5 1.5 0 1 1 8 6.5 1.5 1.5 0 0 1 6.5 8z"/></svg><span>Cupons</span></a>
       </div>
     </div>
   </header>
@@ -118,11 +124,12 @@ const EMAIL = 'contato@deboradominique.com';
 // Cartões grandes (na ordem). foto: arquivo em img/cards | foco: enquadramento da foto
 const CARTOES = [
   { principal: true, titulo: 'Meu portfólio UGC', texto: 'Vídeos, resultados e pacotes para a sua marca.', seta: 'Ver portfólio', link: 'https://deboradominique.com', foto: 'img/cards/ugc-natureface.jpg', foco: '50% 18%' },
-  { titulo: 'Pedir orçamento', texto: 'Me chama no WhatsApp e me conta sobre a sua marca.', seta: 'Chamar no Whats', link: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Olá, Débora! Vi seu link na bio e quero conversar sobre UGC para a minha marca.')}`, foto: 'img/cards/orcamento.jpg', foco: '55% 30%' },
+  { titulo: 'Pedir orçamento', texto: 'Me chama no WhatsApp e me conta sobre a sua marca.', seta: 'Chamar no Whats', link: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Olá, Débora! Quero um orçamento de UGC para a minha marca.\n\nMarca:\nProduto:\nO que preciso (vídeos, fotos, collab):\nPrazo:')}`, foto: 'img/cards/orcamento.jpg', foco: '55% 30%' },
   { titulo: 'Meu YouTube', texto: 'Vida Real de Tudo Um Pouco: bastidores e rotina.', seta: 'Assistir', link: 'https://www.youtube.com/@deboradominiques', foto: 'img/cards/youtube.jpg', foco: '50% 52%' }
 ];
 
 const CUPONS = [
+  // oque: o que a loja vende | desconto: ex. '10% off' | validade: ex. 'até 31/12' (só aparecem se preenchidos)
   { marca: 'Hardyn', codigo: 'DEBORADOMINIQUE', link: 'https://www.hardyn.com.br/?influ=deboradominique', logo: 'img/logos/hardyn.jpg' },
   { marca: 'Kaisan', codigo: 'DOMINIQUE', link: 'https://www.kaisan.com.br/p/?cupom=dominique', logo: 'img/logos/kaisan.jpg' },
   { marca: 'Pink Cheeks', codigo: 'PNK-DOMINIQUE', link: 'https://pinkcheeks.com.br/', logo: 'img/logos/pinkcheeks.jpg' }
@@ -147,7 +154,7 @@ $('cartoes').innerHTML = CARTOES.map((c) => `<a class="cartao ${c.principal ? 'p
 
 $('listaCupons').innerHTML = CUPONS.map((c) => `<div class="cupom">
   <img src="${c.logo}" alt="">
-  <div class="cupom-info"><b>${esc(c.marca)}</b><span>${esc(c.codigo)}</span></div>
+  <div class="cupom-info"><b>${esc(c.marca)}${c.desconto ? ` · ${esc(c.desconto)}` : ''}</b>${c.oque || c.validade ? `<small>${esc([c.oque, c.validade].filter(Boolean).join(' · '))}</small>` : ''}<span>${esc(c.codigo)}</span></div>
   <button type="button" data-codigo="${esc(c.codigo)}" data-link="${esc(c.link)}">Copiar e ir</button>
 </div>`).join('');
 $('listaCupons').addEventListener('click', (e) => {
@@ -158,7 +165,7 @@ $('listaCupons').addEventListener('click', (e) => {
 function avisar(t) { const a = $('aviso'); a.textContent = t; a.classList.add('ativo'); clearTimeout(a._t); a._t = setTimeout(() => a.classList.remove('ativo'), 2200); }
 
 $('btEmail').href = `mailto:${EMAIL}?subject=${encodeURIComponent('Proposta de parceria UGC')}&body=${encodeURIComponent('Olá, Débora! Vi seu link na bio e quero conversar sobre uma parceria de UGC.\n\nMarca:\nProduto:\nPrazo:')}`;
-$('btWhats').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Olá, Débora! Vi seu link na bio e quero conversar sobre UGC para a minha marca.')}`;
+$('btWhats').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Oi, Débora! Vim pelo seu link da bio.')}`;
 </script>
 <script>window.goatcounter = { path: (p) => location.host + p };</script>
 <script data-goatcounter="https://deboradominique.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
