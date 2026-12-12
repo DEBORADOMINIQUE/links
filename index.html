@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://deboradominique.com/img/og-2026.jpg">
 <meta property="og:url" content="https://deboradominique.com.br/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#2a1a14">
+<meta name="theme-color" content="#f7f0e1">
 <link rel="icon" type="image/svg+xml" href="img/icone.svg">
 <link rel="apple-touch-icon" href="img/icone-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,7 +59,7 @@
   .marcas-mini { display: flex; align-items: center; margin-top: 10px; }
   .cartao .marcas-mini img, .cartao .marcas-mini i { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--vinho); object-fit: cover; background: #fff; margin-left: -8px; position: static; -webkit-mask-image: none; mask-image: none; }
   .cartao .marcas-mini img:first-child { margin-left: 0; }
-  .marcas-mini i { display: grid; place-items: center; font-style: normal; font-size: .72rem; font-weight: 700; background: var(--dourado); color: var(--marrom); }
+  .cartao .marcas-mini i { display: grid; place-items: center; font-style: normal; font-size: .72rem; font-weight: 700; background: var(--dourado); color: var(--marrom); }
   .grupo { grid-column: 1 / -1; color: var(--dourado); font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; text-align: center; margin: 10px 0 -2px; font-weight: 600; }
   .cupom-info small { display: block; font-size: .78rem; color: rgba(247, 240, 225, .75); line-height: 1.35; margin-top: 1px; }
 
@@ -98,6 +98,37 @@
   .rodape { text-align: center; color: rgba(247, 240, 225, .5); font-size: .75rem; padding: 6px 16px 30px; }
   .aviso { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(20px); background: var(--creme-claro); color: var(--texto); padding: 10px 18px; border-radius: 999px; font-size: .85rem; font-weight: 600; opacity: 0; transition: .3s; pointer-events: none; }
   .aviso.ativo { opacity: 1; transform: translateX(-50%); }
+
+  /* TEMA CLARO (12/2026): fundo creme, texto escuro, vinho só nos destaques */
+  body { background: #ece2cf; color: var(--texto); }
+  body::before { filter: blur(30px) brightness(1.15) saturate(.7); opacity: .55; }
+  .pagina { background: var(--creme-claro); }
+  @media (min-width: 481px) { .pagina { box-shadow: 0 0 50px rgba(90, 50, 30, .18); } }
+  .topo::after { background: linear-gradient(180deg, rgba(247, 240, 225, 0) 42%, rgba(247, 240, 225, .82) 66%, var(--creme-claro) 84%); }
+  .topo-texto { color: var(--texto); }
+  .topo h1 { color: var(--texto); }
+  .topo p { color: var(--vinho); }
+  .topo-texto .quem { color: var(--suave); opacity: 1; }
+  .topo-texto .prova { color: var(--suave); text-shadow: none; opacity: 1; }
+  .topo-texto .prova b { color: var(--vinho); }
+  .contatos a { background: #fff; border: 1px solid rgba(110, 20, 35, .16); color: var(--texto); backdrop-filter: none; box-shadow: 0 6px 14px -10px rgba(90, 50, 30, .45); }
+  .contatos a:hover, .contatos a:active { background: #fbf4e6; }
+  .contatos svg { fill: var(--vinho); }
+  .grupo { color: var(--vinho); opacity: .85; }
+  .cartao { background: #fff; box-shadow: 0 14px 28px -20px rgba(90, 50, 30, .45); }
+  .cartao::before { background: linear-gradient(90deg, rgba(255, 255, 255, .95) 0%, rgba(255, 255, 255, .6) 40%, rgba(255, 255, 255, 0) 62%); }
+  .cartao.principal { box-shadow: 0 18px 32px -18px rgba(110, 20, 35, .55); }
+  .cartao.leve { background: #fff; border: 1px solid rgba(110, 20, 35, .12); box-shadow: none; }
+  .cartao.leve::before { background: linear-gradient(90deg, rgba(255, 255, 255, .97) 0%, rgba(255, 255, 255, .7) 45%, rgba(255, 255, 255, 0) 70%); }
+  .cartao.leve h2 { color: var(--texto); }
+  .cartao.leve .seta { color: var(--vinho); }
+  .cupons h3 { color: var(--vinho); opacity: .85; }
+  .cupom { background: #fff; border: 1px solid rgba(110, 20, 35, .1); color: var(--texto); box-shadow: 0 8px 18px -16px rgba(90, 50, 30, .5); }
+  .cupom-info span { color: var(--vinho); }
+  .cupom-info small { color: var(--suave); }
+  .cupom button { background: var(--vinho); color: var(--creme-claro); }
+  .rodape { color: var(--suave); }
+  .aviso { background: var(--vinho); color: var(--creme-claro); }
 </style>
 </head>
 <body>
