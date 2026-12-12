@@ -48,7 +48,14 @@
   @media (max-width: 400px) { .contatos { gap: 8px; } .contatos a { padding: 9px 12px; } }
   .topo-texto .quem { display: block; margin-top: 6px; font-size: .92rem; color: var(--creme-claro); opacity: .92; }
   .cupons { scroll-margin-top: 12px; }
-  .topo-texto .prova { display: block; margin-top: 8px; font-size: .78rem; color: var(--creme-claro); opacity: .9; text-shadow: 0 1px 6px rgba(0,0,0,.5); font-weight: 600; line-height: 1.4; }
+  .topo-texto .prova { display: block; margin-top: 10px; font-size: .92rem; color: var(--creme-claro); opacity: .9; text-shadow: 0 1px 6px rgba(0,0,0,.5); font-weight: 600; line-height: 1.4; }
+  .topo-texto .prova b { color: var(--dourado); font-weight: 700; }
+  .cartao.leve { height: 78px; background: rgba(247, 240, 225, .1); box-shadow: none; border: 1px solid rgba(201, 168, 106, .35); }
+  .cartao.leve::before { background: linear-gradient(90deg, rgba(42, 26, 20, .95) 0%, rgba(42, 26, 20, .6) 45%, rgba(42, 26, 20, 0) 70%); }
+  .cartao.leve img { width: 40%; }
+  .cartao.leve h2 { font-size: 1.1rem; color: var(--creme-claro); margin: 0; }
+  .cartao.leve p { display: none; }
+  .cartao.leve .seta { color: var(--dourado); margin-top: 4px; }
   .grupo { grid-column: 1 / -1; color: var(--dourado); font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; text-align: center; margin: 10px 0 -2px; font-weight: 600; }
   .cupom-info small { display: block; font-size: .78rem; color: rgba(247, 240, 225, .75); line-height: 1.35; margin-top: 1px; }
 
@@ -92,12 +99,12 @@
 <body>
 <div class="pagina">
   <header class="topo">
-    <img src="img/cards/topo.jpg" alt="Débora Dominique sentada numa poltrona, de blusa verde e calça branca">
+    <img src="img/cards/topo.jpg" fetchpriority="high" alt="Débora Dominique sentada numa poltrona, de blusa verde e calça branca">
     <div class="topo-texto">
       <h1>Débora Dominique</h1>
       <p>Criadora UGC · Belo Horizonte</p>
       <span class="quem">Beleza, casa e rotina real para marcas.</span>
-      <span class="prova">+20 marcas atendidas · Rejuv, Kaisan e Tampax · entrega em até 10 dias</span>
+      <span class="prova"><b>+20 marcas atendidas</b> · entrega em até 10 dias<br>Rejuv, Kaisan, Tampax e mais</span>
       <div class="contatos">
         <a id="btEmail" target="_blank" rel="noopener" aria-label="Enviar e-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.4 7H4v.6l8 5.6 8-5.6V7h-.4L12 12.2z"/></svg><span>E-mail</span></a>
         <a id="btWhats" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>WhatsApp</span></a>
@@ -130,7 +137,7 @@ const EMAIL = 'contato@deboradominique.com';
 const CARTOES = [
   { principal: true, titulo: 'Meu portfólio UGC', grupo: 'Para marcas', texto: 'Vídeos, resultados e pacotes.', seta: 'Ver portfólio', link: 'https://deboradominique.com', foto: 'img/cards/ugc-natureface.jpg', foco: '50% 18%' },
   { grupo: 'Para marcas', titulo: 'Pedir orçamento', texto: 'Mensagem pronta no WhatsApp.', seta: 'Chamar no Whats', link: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Olá, Débora! Quero um orçamento de UGC para a minha marca.\n\nMarca:\nProduto:\nO que preciso (vídeos, fotos, collab):\nPrazo:')}`, foto: 'img/cards/orcamento.jpg', foco: '55% 30%' },
-  { grupo: 'Cupons e bastidores', titulo: 'Meu YouTube', texto: 'Bastidores e rotina real.', seta: 'Assistir', link: 'https://www.youtube.com/@deboradominiques', foto: 'img/cards/youtube.jpg', foco: '50% 52%' }
+  { grupo: 'Cupons e bastidores', leve: true, titulo: 'Meu YouTube', texto: 'Bastidores e rotina real.', seta: 'Assistir', link: 'https://www.youtube.com/@deboradominiques', foto: 'img/cards/youtube.jpg', foco: '50% 52%' }
 ];
 
 const CUPONS = [
@@ -153,7 +160,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (t) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const externo = (l) => /^https?:|^mailto:/.test(l);
 
-$('cartoes').innerHTML = CARTOES.map((c, i) => `${!i || CARTOES[i - 1].grupo !== c.grupo ? `<h3 class="grupo">${esc(c.grupo)}</h3>` : ''}<a class="cartao ${c.principal ? 'principal' : ''}" href="${c.link}" ${externo(c.link) ? 'target="_blank" rel="noopener"' : ''}>
+$('cartoes').innerHTML = CARTOES.map((c, i) => `${!i || CARTOES[i - 1].grupo !== c.grupo ? `<h3 class="grupo">${esc(c.grupo)}</h3>` : ''}<a class="cartao ${c.principal ? 'principal' : ''} ${c.leve ? 'leve' : ''}" href="${c.link}" ${externo(c.link) ? 'target="_blank" rel="noopener"' : ''}>
   <img src="${c.foto}" alt="" style="object-position:${c.foco}" loading="lazy">
   <span class="cartao-texto"><h2>${esc(c.titulo)}</h2><p>${esc(c.texto)}</p><span class="seta">${esc(c.seta)} →</span></span>
 </a>`).join('');
