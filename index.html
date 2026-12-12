@@ -10,156 +10,110 @@
 <meta property="og:image" content="https://deboradominique.com/img/og-2026.jpg">
 <meta property="og:url" content="https://deboradominique.com.br/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#f7f0e1">
+<meta name="theme-color" content="#f1e6cf">
 <link rel="icon" type="image/svg+xml" href="img/icone.svg">
 <link rel="apple-touch-icon" href="img/icone-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
 <style>
+  /* Topo: DÉBORA e DOMINIQUE gigantes, vazados (só contorno vinho), atrás da foto recortada.
+     Cartões: modelo de antes (foto à direita, texto à esquerda). */
   :root {
-    --vinho: #6e1423; --creme: #f1e6cf; --creme-claro: #f7f0e1; --dourado: #c9a86a;
-    --marrom: #2a1a14; --texto: #2a1a14; --suave: #5b463b;
-    --titulo: "Playfair Display", Georgia, serif; --corpo: "Inter", system-ui, -apple-system, sans-serif;
+    --vinho: #6e1423; --vinho-escuro: #3d0b14; --creme: #f1e6cf; --creme-claro: #f7f0e1; --dourado: #c9a86a;
+    --texto: #2a1a14; --suave: #5b463b;
+    --destaque: "Archivo", "Arial Black", sans-serif; --titulo: "Playfair Display", Georgia, serif; --corpo: "Inter", system-ui, -apple-system, sans-serif;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; font-family: var(--corpo); color: var(--texto); background: var(--marrom); -webkit-font-smoothing: antialiased; }
+  body { margin: 0; font-family: var(--corpo); color: var(--texto); background: #e9dcc6; -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
-  body::before { content: ""; position: fixed; inset: -40px; z-index: -1; background: url(img/cards/topo-fundo.jpg) center 30% / cover; filter: blur(28px) brightness(.6) saturate(1.1); }
-  @media (min-width: 481px) { .pagina { box-shadow: 0 0 60px rgba(0, 0, 0, .5); } }
-  .pagina { max-width: 480px; margin: 0 auto; background: linear-gradient(180deg, #3a241c 0%, var(--marrom) 40%); min-height: 100svh; }
+  .pagina { max-width: 480px; margin: 0 auto; background: var(--creme-claro); min-height: 100svh; overflow: hidden; }
+  @media (min-width: 481px) { .pagina { box-shadow: 0 0 60px -20px rgba(61, 11, 20, .4); } }
 
-  /* Topo: foto grande, nome por cima */
-  .topo { position: relative; height: 62svh; min-height: 460px; max-height: 660px; overflow: hidden; }
-  .topo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 4%; display: block; }
-  .topo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(42, 26, 20, 0) 45%, rgba(42, 26, 20, .72) 72%, var(--marrom) 100%); }
-  .rolar { position: absolute; z-index: 1; left: 50%; bottom: 8px; transform: translateX(-50%); color: var(--dourado); font-size: 1.1rem; animation: descer 1.8s ease-in-out infinite; }
-  @keyframes descer { 50% { transform: translate(-50%, 6px); } }
-  .topo-texto { position: absolute; left: 0; right: 0; bottom: 18px; z-index: 1; text-align: center; color: var(--creme-claro); padding: 0 20px; }
-  .topo h1 { font-family: var(--titulo); font-weight: 600; font-size: 2.5rem; margin: 0; line-height: 1.05; }
-  .topo p { margin: 8px 0 0; font-size: .8rem; letter-spacing: .24em; text-transform: uppercase; color: var(--dourado); font-weight: 600; }
+  /* Topo */
+  .topo { position: relative; background: var(--creme); padding: 30px 0 24px; text-align: center; overflow: hidden; }
+  .rotulo { position: relative; z-index: 3; font-size: .7rem; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--vinho); }
+  .nomes { position: absolute; z-index: 1; left: 0; right: 0; top: 58px; margin: 0; font-family: var(--destaque); font-stretch: 125%; font-weight: 900; text-transform: uppercase; line-height: .92; color: transparent; -webkit-text-stroke: 2px var(--vinho); white-space: nowrap; }
+  .nomes span { display: block; }
+  .nomes .n1 { font-size: min(18.4vw, 5.5rem); letter-spacing: -.02em; }
+  .nomes .n2 { font-size: min(12.4vw, 3.72rem); letter-spacing: -.01em; }
+  .foto { position: relative; z-index: 2; margin: 58px 0 0 auto; width: 100%; }
+  .foto img { width: 100%; display: block; -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 100%); mask-image: linear-gradient(180deg, #000 82%, transparent 100%); }
+  .selo { position: absolute; z-index: 3; left: 5%; bottom: 14%; background: var(--vinho); color: #fff; border-radius: 999px; padding: 8px 15px; font-size: .78rem; font-weight: 600; box-shadow: 0 10px 22px -12px rgba(61, 11, 20, .7); }
+  .redes { position: relative; z-index: 3; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: -6px; padding: 0 12px; }
+  .redes a { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--vinho); box-shadow: 0 6px 16px -10px rgba(61, 11, 20, .5); transition: transform .2s, background .2s, color .2s; }
+  .redes a:hover { transform: translateY(-2px); background: var(--vinho); color: #fff; }
+  .redes svg { width: 18px; height: 18px; fill: currentColor; }
 
-  /* E-mail e WhatsApp logo abaixo do nome */
-  .contatos { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
-  .contatos a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: rgba(247, 240, 225, .12); border: 1px solid rgba(201, 168, 106, .55); backdrop-filter: blur(6px); color: var(--creme-claro); font-size: .82rem; font-weight: 600; letter-spacing: .04em; transition: background .2s; }
-  .contatos a:hover, .contatos a:active { background: rgba(201, 168, 106, .28); }
-  .contatos svg { width: 17px; height: 17px; fill: var(--dourado); }
-  @media (max-width: 400px) { .contatos { gap: 8px; } .contatos a { padding: 9px 12px; } }
-  .topo-texto .quem { display: block; margin-top: 6px; font-size: .92rem; color: var(--creme-claro); opacity: .92; }
-  .cupons { scroll-margin-top: 12px; }
-  .topo-texto .prova { display: block; margin-top: 10px; font-size: .92rem; color: var(--creme-claro); opacity: .9; text-shadow: 0 1px 6px rgba(0,0,0,.5); font-weight: 600; line-height: 1.4; }
-  .topo-texto .prova b { color: var(--dourado); font-weight: 700; }
-  .cartao.leve { height: 78px; background: rgba(247, 240, 225, .1); box-shadow: none; border: 1px solid rgba(201, 168, 106, .35); }
-  .cartao.leve::before { background: linear-gradient(90deg, rgba(42, 26, 20, .95) 0%, rgba(42, 26, 20, .6) 45%, rgba(42, 26, 20, 0) 70%); }
-  .cartao.leve img { width: 40%; }
-  .cartao.leve h2 { font-size: 1.1rem; color: var(--creme-claro); margin: 0; }
-  .cartao.leve p { display: none; }
-  .cartao.leve .seta { color: var(--dourado); margin-top: 4px; }
-  .marcas-mini { display: flex; align-items: center; margin-top: 10px; }
-  .cartao .marcas-mini img, .cartao .marcas-mini i { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--vinho); object-fit: cover; background: #fff; margin-left: -8px; position: static; -webkit-mask-image: none; mask-image: none; }
-  .cartao .marcas-mini img:first-child { margin-left: 0; }
-  .cartao .marcas-mini i { display: grid; place-items: center; font-style: normal; font-size: .72rem; font-weight: 700; background: var(--dourado); color: var(--marrom); }
-  .grupo { grid-column: 1 / -1; color: var(--dourado); font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; text-align: center; margin: 10px 0 -2px; font-weight: 600; }
-  .cupom-info small { display: block; font-size: .78rem; color: rgba(247, 240, 225, .75); line-height: 1.35; margin-top: 1px; }
+  /* Grupos */
+  .grupo { color: var(--vinho); font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; text-align: center; margin: 22px 0 12px; font-weight: 700; }
+  .secao { padding: 0 16px; }
 
-  /* Cartões grandes com foto */
-  .cartoes { display: grid; gap: 14px; padding: 6px 16px 10px; }
-  .cartao { position: relative; display: block; height: 116px; border-radius: 20px; overflow: hidden; background: var(--creme-claro); box-shadow: 0 16px 30px -18px rgba(0, 0, 0, .7); transition: transform .2s; }
+  /* Cartões com foto (modelo de antes) */
+  .cartoes { display: grid; gap: 14px; }
+  .cartao { position: relative; display: block; height: 116px; border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 14px 28px -20px rgba(90, 50, 30, .45); transition: transform .2s; }
   .cartao:active, .cartao:hover { transform: scale(.985); }
-  .cartao img { position: absolute; top: 0; right: 0; width: 62%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.4) 18%, #000 45%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.4) 18%, #000 45%); }
-  .cartao::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(247, 240, 225, .9) 0%, rgba(247, 240, 225, .55) 40%, rgba(247, 240, 225, 0) 62%); }
-  .cartao-texto { position: absolute; z-index: 2; left: 22px; top: 0; bottom: 0; width: 52%; display: flex; flex-direction: column; justify-content: center; }
-  @media (max-width: 439px) { .cartao h2 { font-size: 1.35rem; } .cartao.principal h2 { font-size: 1.5rem; } .cartao p { font-size: .8rem; } .cartao .seta { font-size: .66rem; letter-spacing: .1em; } .cartao-texto { width: 54%; } }
-  @media (min-width: 440px) { .cartao img { width: 56%; } .cartao-texto { width: 50%; } }
-  .cartao h2 { font-family: var(--titulo); font-weight: 600; font-size: 1.4rem; line-height: 1.1; margin: 0 0 4px; color: var(--texto); }
-  .cartao p { margin: 0; font-size: .86rem; line-height: 1.4; color: var(--suave); }
-  .cartao .seta { display: inline-block; margin-top: 6px; font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--vinho); }
-  .cartao.principal { background: var(--vinho); height: 176px; }
-  .cartao.principal::before { background: linear-gradient(90deg, rgba(110, 20, 35, .9) 0%, rgba(110, 20, 35, .55) 40%, rgba(110, 20, 35, 0) 62%); }
-  .cartao.principal h2 { color: var(--creme-claro); font-size: 1.75rem; }
-  .cartao.principal p { color: rgba(247, 240, 225, .85); }
+  .cartao > img { position: absolute; top: 0; right: 0; width: 60%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.4) 18%, #000 45%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.4) 18%, #000 45%); }
+  .cartao::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.6) 40%, rgba(255,255,255,0) 62%); }
+  .cartao-texto { position: absolute; z-index: 2; left: 22px; top: 0; bottom: 0; width: 54%; display: flex; flex-direction: column; justify-content: center; }
+  .cartao h2 { font-family: var(--titulo); font-weight: 600; font-size: 1.4rem; line-height: 1.1; margin: 0; color: var(--texto); }
+  .cartao .seta { display: inline-block; margin-top: 8px; font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--vinho); }
+  .cartao.principal { background: var(--vinho); height: 168px; box-shadow: 0 18px 32px -18px rgba(110, 20, 35, .55); }
+  .cartao.principal::before { background: linear-gradient(90deg, rgba(110,20,35,.92) 0%, rgba(110,20,35,.55) 40%, rgba(110,20,35,0) 62%); }
+  .cartao.principal h2 { color: var(--creme-claro); font-size: 1.7rem; }
   .cartao.principal .seta { color: var(--dourado); }
+  .marcas-mini { display: flex; align-items: center; margin-top: 10px; }
+  .marcas-mini img, .marcas-mini i { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--vinho); object-fit: cover; background: #fff; margin-left: -8px; }
+  .marcas-mini img:first-child { margin-left: 0; }
+  .marcas-mini i { display: grid; place-items: center; font-style: normal; font-size: .7rem; font-weight: 700; background: var(--dourado); color: var(--vinho-escuro); }
+  .cartao.leve { height: 84px; border: 1px solid rgba(110, 20, 35, .12); box-shadow: none; }
+  .cartao.leve h2 { font-size: 1.15rem; }
+  .cartao.leve .seta { margin-top: 4px; }
+  @media (max-width: 380px) { .cartao h2 { font-size: 1.25rem; } .cartao.principal h2 { font-size: 1.45rem; } }
 
   /* Cupons */
-  .cupons { padding: 18px 16px 4px; }
-  .cupons h3 { color: var(--dourado); font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; text-align: center; margin: 0 0 12px; font-weight: 600; }
-  .cupom { display: flex; align-items: center; gap: 12px; background: rgba(247, 240, 225, .07); border: 1px solid rgba(247, 240, 225, .14); border-radius: 16px; padding: 10px 12px; margin-bottom: 10px; color: var(--creme-claro); }
+  .cupom { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid rgba(110, 20, 35, .1); border-radius: 16px; padding: 10px 12px; margin-bottom: 10px; box-shadow: 0 8px 18px -16px rgba(90, 50, 30, .5); }
   .cupom img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
   .cupom-info { flex: 1; min-width: 0; }
   .cupom-info b { display: block; font-size: .95rem; }
-  .cupom-info span { font-size: .8rem; color: var(--dourado); font-weight: 600; letter-spacing: .06em; }
-  .cupom button { border: 0; background: var(--dourado); color: var(--marrom); font: 600 .78rem var(--corpo); border-radius: 999px; padding: 9px 14px; cursor: pointer; white-space: nowrap; }
+  .cupom-info span { font-size: .8rem; color: var(--vinho); font-weight: 700; letter-spacing: .06em; overflow-wrap: anywhere; }
+  .cupom button { border: 0; background: var(--vinho); color: var(--creme-claro); font: 600 .78rem var(--corpo); border-radius: 999px; padding: 9px 14px; cursor: pointer; white-space: nowrap; }
 
-  /* Rodapé */
-  .redes { display: flex; justify-content: center; gap: 14px; padding: 18px 0 8px; }
-  .redes a { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(247, 240, 225, .08); border: 1px solid rgba(247, 240, 225, .16); }
-  .redes svg { width: 20px; height: 20px; fill: var(--creme); }
-  .rodape { text-align: center; color: rgba(247, 240, 225, .5); font-size: .75rem; padding: 6px 16px 30px; }
-  .aviso { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(20px); background: var(--creme-claro); color: var(--texto); padding: 10px 18px; border-radius: 999px; font-size: .85rem; font-weight: 600; opacity: 0; transition: .3s; pointer-events: none; }
+  .rodape { text-align: center; margin: 26px 0 34px; font-size: .75rem; color: var(--suave); }
+  .aviso { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(20px); background: var(--vinho); color: var(--creme-claro); padding: 10px 18px; border-radius: 999px; font-size: .85rem; font-weight: 600; opacity: 0; transition: .3s; pointer-events: none; z-index: 10; }
   .aviso.ativo { opacity: 1; transform: translateX(-50%); }
 
-  /* TEMA CLARO (12/2026): fundo creme, texto escuro, vinho só nos destaques */
-  body { background: #ece2cf; color: var(--texto); }
-  body::before { filter: blur(30px) brightness(1.15) saturate(.7); opacity: .55; }
-  .pagina { background: var(--creme-claro); }
-  @media (min-width: 481px) { .pagina { box-shadow: 0 0 50px rgba(90, 50, 30, .18); } }
-  .topo::after { background: linear-gradient(180deg, rgba(247, 240, 225, 0) 42%, rgba(247, 240, 225, .82) 66%, var(--creme-claro) 84%); }
-  .topo-texto { color: var(--texto); }
-  .topo h1 { color: var(--texto); }
-  .topo p { color: var(--vinho); }
-  .topo-texto .quem { color: var(--suave); opacity: 1; }
-  .topo-texto .prova { color: var(--suave); text-shadow: none; opacity: 1; }
-  .topo-texto .prova b { color: var(--vinho); }
-  .contatos a { background: #fff; border: 1px solid rgba(110, 20, 35, .16); color: var(--texto); backdrop-filter: none; box-shadow: 0 6px 14px -10px rgba(90, 50, 30, .45); }
-  .contatos a:hover, .contatos a:active { background: #fbf4e6; }
-  .contatos svg { fill: var(--vinho); }
-  .grupo { color: var(--vinho); opacity: .85; }
-  .cartao { background: #fff; box-shadow: 0 14px 28px -20px rgba(90, 50, 30, .45); }
-  .cartao::before { background: linear-gradient(90deg, rgba(255, 255, 255, .95) 0%, rgba(255, 255, 255, .6) 40%, rgba(255, 255, 255, 0) 62%); }
-  .cartao.principal { box-shadow: 0 18px 32px -18px rgba(110, 20, 35, .55); }
-  .cartao.leve { background: #fff; border: 1px solid rgba(110, 20, 35, .12); box-shadow: none; }
-  .cartao.leve::before { background: linear-gradient(90deg, rgba(255, 255, 255, .97) 0%, rgba(255, 255, 255, .7) 45%, rgba(255, 255, 255, 0) 70%); }
-  .cartao.leve h2 { color: var(--texto); }
-  .cartao.leve .seta { color: var(--vinho); }
-  .cupons h3 { color: var(--vinho); opacity: .85; }
-  .cupom { background: #fff; border: 1px solid rgba(110, 20, 35, .1); color: var(--texto); box-shadow: 0 8px 18px -16px rgba(90, 50, 30, .5); }
-  .cupom-info span { color: var(--vinho); }
-  .cupom-info small { color: var(--suave); }
-  .cupom button { background: var(--vinho); color: var(--creme-claro); }
-  .rodape { color: var(--suave); }
-  .aviso { background: var(--vinho); color: var(--creme-claro); }
-  .topo h1 { font-family: "Archivo", "Arial Black", sans-serif; font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: 1.85rem; letter-spacing: -.01em; line-height: 1.05; color: var(--vinho); text-shadow: 0 1px 14px rgba(247, 240, 225, .9); }
-  @media (max-width: 380px) { .topo h1 { font-size: 1.6rem; } }
+  .desce { animation: descer .7s cubic-bezier(.2,.8,.2,1) both; }
+  .sobe { animation: subir .6s ease both; }
+  @keyframes descer { from { opacity: 0; transform: translateY(-26px); } }
+  @keyframes subir { from { opacity: 0; transform: translateY(18px); } }
+  @media (prefers-reduced-motion: reduce) { .desce, .sobe { animation: none; } }
 </style>
 </head>
 <body>
 <div class="pagina">
   <header class="topo">
-    <img src="img/cards/topo.jpg" fetchpriority="high" alt="Débora Dominique sentada numa poltrona, de blusa verde e calça branca">
-    <div class="topo-texto">
-      <h1>Débora Dominique</h1>
-      <p>Criadora UGC · Belo Horizonte</p>
-      <span class="quem">Beleza, casa e rotina real para marcas.</span>
-      <span class="prova"><b>+20 marcas atendidas</b> · entrega em até 10 dias<br>Rejuv, Kaisan, Tampax e mais</span>
-      <div class="contatos">
-        <a id="btEmail" target="_blank" rel="noopener" aria-label="Enviar e-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.4 7H4v.6l8 5.6 8-5.6V7h-.4L12 12.2z"/></svg><span>E-mail</span></a>
-        <a id="btWhats" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span>WhatsApp</span></a>
-        <a href="#cupons" class="ir-cupons" aria-label="Ver meus cupons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 11.6 12.4 2.6A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 .6 1.4l9 9a2 2 0 0 0 2.8 0l7-7a2 2 0 0 0 0-2.8zM6.5 8A1.5 1.5 0 1 1 8 6.5 1.5 1.5 0 0 1 6.5 8z"/></svg><span>Cupons</span></a>
-        <a href="https://www.instagram.com/deboradominique_/" target="_blank" rel="noopener" aria-label="Meu Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 3-3 3 3 0 0 1-3 3zm6-7.9a1.1 1.1 0 1 1-1.1-1.1A1.1 1.1 0 0 1 18 7.1zM21.9 7a5.4 5.4 0 0 0-1.5-3.9A5.4 5.4 0 0 0 16.6 1.6C15 1.5 9 1.5 7.4 1.6A5.4 5.4 0 0 0 3.6 3.1 5.4 5.4 0 0 0 2.1 7C2 8.5 2 15.5 2.1 17a5.4 5.4 0 0 0 1.5 3.9 5.4 5.4 0 0 0 3.8 1.5c1.6.1 7.6.1 9.2 0a5.4 5.4 0 0 0 3.8-1.5 5.4 5.4 0 0 0 1.5-3.9c.1-1.5.1-8.5 0-10zM19.8 19a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-6.1.4s-4.9.1-6.1-.4A3 3 0 0 1 4.2 19c-.5-1.2-.4-4-.4-7s-.1-5.8.4-7a3 3 0 0 1 1.7-1.7C7.1 2.8 9.9 2.9 12 2.9s4.9-.1 6.1.4A3 3 0 0 1 19.8 5c.5 1.2.4 4 .4 7s.1 5.8-.4 7z"/></svg><span>Instagram</span></a>
-        <a href="https://www.tiktok.com/@deboradominique" target="_blank" rel="noopener" aria-label="Meu TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.2v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.6a5.8 5.8 0 1 0 5 5.8V9.1a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/></svg><span>TikTok</span></a>
-      </div>
+    <div class="rotulo desce">Criadora UGC · BH</div>
+    <h1 class="nomes desce" aria-label="Débora Dominique"><span class="n1">Débora</span><span class="n2">Dominique</span></h1>
+    <div class="foto">
+      <img src="img/cards/recorte-retrato.webp" fetchpriority="high" alt="Débora Dominique de blusa branca e pulseiras douradas">
+      <span class="selo sobe" style="animation-delay:.4s">+20 marcas atendidas</span>
     </div>
+    <nav class="redes" id="redes" aria-label="Minhas redes"></nav>
   </header>
 
-  <main class="cartoes" id="cartoes"></main>
-
-  <section class="cupons" id="cupons">
-    <h3 style="margin-top:6px">Meus cupons</h3>
-    <div id="listaCupons"></div>
+  <section class="secao">
+    <h3 class="grupo">Para marcas</h3>
+    <div class="cartoes" id="cartoesMarcas"></div>
   </section>
 
-  <div style="height:34px"></div>
+  <section class="secao" id="cupons">
+    <h3 class="grupo">Para você</h3>
+    <div id="listaCupons"></div>
+    <div class="cartoes" id="cartoesVoce"></div>
+  </section>
+
+  <p class="rodape">Débora Dominique · deboradominique.com</p>
 </div>
 <div class="aviso" id="aviso" role="status"></div>
 
@@ -170,15 +124,17 @@
 const WHATSAPP = '5531984042252';
 const EMAIL = 'contato@deboradominique.com';
 
-// Cartões grandes (na ordem). foto: arquivo em img/cards | foco: enquadramento da foto
-const CARTOES = [
-  { principal: true, titulo: 'Meu portfólio UGC', grupo: 'Para marcas', texto: 'Vídeos, resultados e pacotes.', logos: ['rejuv', 'kaisan', 'tampax', 'avon', 'hoomy'], seta: 'Ver portfólio', link: 'https://deboradominique.com', foto: 'img/cards/ugc-natureface.jpg', foco: '50% 18%' },
-  { grupo: 'Para marcas', titulo: 'Pedir orçamento', texto: 'Mensagem pronta no WhatsApp.', seta: 'Chamar no Whats', link: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Olá, Débora! Quero um orçamento de UGC para a minha marca.\n\nMarca:\nProduto:\nO que preciso (vídeos, fotos, collab):\nPrazo:')}`, foto: 'img/cards/orcamento.jpg', foco: '55% 30%' },
-  { grupo: 'Cupons e bastidores', leve: true, titulo: 'Meu YouTube', texto: 'Bastidores e rotina real.', seta: 'Assistir', link: 'https://www.youtube.com/@deboradominiques', foto: 'img/cards/youtube.jpg', foco: '50% 52%' }
+// Cartões com foto. foto: arquivo em img/cards | foco: enquadramento da foto
+const CARTOES_MARCAS = [
+  { principal: true, titulo: 'Meu portfólio UGC', logos: ['rejuv', 'kaisan', 'tampax', 'avon', 'hoomy'], seta: 'Ver portfólio', link: 'https://deboradominique.com', foto: 'img/cards/ugc-natureface.jpg', foco: '50% 18%' },
+  { titulo: 'Pedir orçamento', seta: 'Chamar no Whats', link: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Olá, Débora! Quero um orçamento de UGC para a minha marca.\n\nMarca:\nProduto:\nO que preciso (vídeos, fotos, collab):\nPrazo:')}`, foto: 'img/cards/orcamento.jpg', foco: '55% 30%' }
+];
+const CARTOES_VOCE = [
+  { leve: true, titulo: 'Meu YouTube', seta: 'Assistir', link: 'https://www.youtube.com/@deboradominiques', foto: 'img/cards/youtube.jpg', foco: '50% 52%' }
 ];
 
 const CUPONS = [
-  // oque: o que a loja vende | desconto: ex. '10% off' | validade: ex. 'até 31/12' (só aparecem se preenchidos)
+  // desconto: ex. '10% off' (só aparece se preenchido)
   { marca: 'Hardyn', codigo: 'DEBORADOMINIQUE', link: 'https://www.hardyn.com.br/?influ=deboradominique', logo: 'img/logos/hardyn.jpg' },
   { marca: 'Kaisan', codigo: 'DOMINIQUE', link: 'https://www.kaisan.com.br/p/?cupom=dominique', logo: 'img/logos/kaisan.jpg', desconto: '10% off' },
   { marca: 'Pink Cheeks', codigo: 'PNK-DOMINIQUE', link: 'https://pinkcheeks.com.br/', logo: 'img/logos/pinkcheeks.jpg' },
@@ -187,24 +143,29 @@ const CUPONS = [
 
 const REDES = [
   { nome: 'Instagram', link: 'https://www.instagram.com/deboradominique_/', svg: '<path d="M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 3-3 3 3 0 0 1-3 3zm6-7.9a1.1 1.1 0 1 1-1.1-1.1A1.1 1.1 0 0 1 18 7.1zM21.9 7a5.4 5.4 0 0 0-1.5-3.9A5.4 5.4 0 0 0 16.6 1.6C15 1.5 9 1.5 7.4 1.6A5.4 5.4 0 0 0 3.6 3.1 5.4 5.4 0 0 0 2.1 7C2 8.5 2 15.5 2.1 17a5.4 5.4 0 0 0 1.5 3.9 5.4 5.4 0 0 0 3.8 1.5c1.6.1 7.6.1 9.2 0a5.4 5.4 0 0 0 3.8-1.5 5.4 5.4 0 0 0 1.5-3.9c.1-1.5.1-8.5 0-10zM19.8 19a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-6.1.4s-4.9.1-6.1-.4A3 3 0 0 1 4.2 19c-.5-1.2-.4-4-.4-7s-.1-5.8.4-7a3 3 0 0 1 1.7-1.7C7.1 2.8 9.9 2.9 12 2.9s4.9-.1 6.1.4A3 3 0 0 1 19.8 5c.5 1.2.4 4 .4 7s.1 5.8-.4 7z"/>' },
-  { nome: 'WhatsApp', link: `https://wa.me/${WHATSAPP}`, svg: '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/>' },
-  { nome: 'E-mail', link: `mailto:${EMAIL}?subject=${encodeURIComponent('Proposta de parceria UGC')}`, svg: '<path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.4 7H4v.6l8 5.6 8-5.6V7h-.4L12 12.2z"/>' },
+  { nome: 'TikTok', link: 'https://www.tiktok.com/@deboradominique', svg: '<path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.2v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.6a5.8 5.8 0 1 0 5 5.8V9.1a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/>' },
+  { nome: 'YouTube', link: 'https://www.youtube.com/@deboradominiques', svg: '<path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/>' },
+  { nome: 'WhatsApp', link: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Oi, Débora! Vim pelo seu link da bio.')}`, svg: '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/>' },
+  { nome: 'E-mail', link: `mailto:${EMAIL}?subject=${encodeURIComponent('Proposta de parceria UGC')}&body=${encodeURIComponent('Olá, Débora! Vi seu link na bio e quero conversar sobre uma parceria de UGC.\n\nMarca:\nProduto:\nPrazo:')}`, svg: '<path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.4 7H4v.6l8 5.6 8-5.6V7h-.4L12 12.2z"/>' },
   { nome: 'LinkedIn', link: 'https://www.linkedin.com/in/d%C3%A9bora-dominique-29b6443a8/', svg: '<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4V9.5z"/>' }
 ];
 // ============================================================
 
 const $ = (id) => document.getElementById(id);
 const esc = (t) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const externo = (l) => /^https?:|^mailto:/.test(l);
 
-$('cartoes').innerHTML = CARTOES.map((c, i) => `${!i || CARTOES[i - 1].grupo !== c.grupo ? `<h3 class="grupo">${esc(c.grupo)}</h3>` : ''}<a class="cartao ${c.principal ? 'principal' : ''} ${c.leve ? 'leve' : ''}" href="${c.link}" ${externo(c.link) ? 'target="_blank" rel="noopener"' : ''}>
+$('redes').innerHTML = REDES.map((r) => `<a href="${r.link}" target="_blank" rel="noopener" aria-label="${esc(r.nome)}" title="${esc(r.nome)}"><svg viewBox="0 0 24 24" aria-hidden="true">${r.svg}</svg></a>`).join('');
+
+const cartao = (c) => `<a class="cartao sobe ${c.principal ? 'principal' : ''} ${c.leve ? 'leve' : ''}" href="${c.link}" target="_blank" rel="noopener">
   <img src="${c.foto}" alt="" style="object-position:${c.foco}" loading="lazy">
-  <span class="cartao-texto"><h2>${esc(c.titulo)}</h2><p>${esc(c.texto)}</p>${c.logos ? `<span class="marcas-mini">${c.logos.map((l) => `<img src="img/logos/${l}.jpg" alt="">`).join('')}<i>+20</i></span>` : ''}<span class="seta">${esc(c.seta)} →</span></span>
-</a>`).join('');
+  <span class="cartao-texto"><h2>${esc(c.titulo)}</h2>${c.logos ? `<span class="marcas-mini">${c.logos.map((l) => `<img src="img/logos/${l}.jpg" alt="">`).join('')}<i>+20</i></span>` : ''}<span class="seta">${esc(c.seta)} →</span></span>
+</a>`;
+$('cartoesMarcas').innerHTML = CARTOES_MARCAS.map(cartao).join('');
+$('cartoesVoce').innerHTML = CARTOES_VOCE.map(cartao).join('');
 
 $('listaCupons').innerHTML = CUPONS.map((c) => `<div class="cupom">
   <img src="${c.logo}" alt="">
-  <div class="cupom-info"><b>${esc(c.marca)}${c.desconto ? ` · ${esc(c.desconto)}` : ''}</b>${c.oque || c.validade ? `<small>${esc([c.oque, c.validade].filter(Boolean).join(' · '))}</small>` : ''}<span>${esc(c.codigo)}</span></div>
+  <div class="cupom-info"><b>${esc(c.marca)}${c.desconto ? ` · ${esc(c.desconto)}` : ''}</b><span>${esc(c.codigo)}</span></div>
   <button type="button" data-codigo="${esc(c.codigo)}" data-link="${esc(c.link)}">Copiar e ir</button>
 </div>`).join('');
 $('listaCupons').addEventListener('click', (e) => {
@@ -213,9 +174,6 @@ $('listaCupons').addEventListener('click', (e) => {
   (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.codigo) : Promise.reject()).then(() => { avisar(`Cupom ${b.dataset.codigo} copiado ✦`); setTimeout(ir, 700); }, ir);
 });
 function avisar(t) { const a = $('aviso'); a.textContent = t; a.classList.add('ativo'); clearTimeout(a._t); a._t = setTimeout(() => a.classList.remove('ativo'), 2200); }
-
-$('btEmail').href = `mailto:${EMAIL}?subject=${encodeURIComponent('Proposta de parceria UGC')}&body=${encodeURIComponent('Olá, Débora! Vi seu link na bio e quero conversar sobre uma parceria de UGC.\n\nMarca:\nProduto:\nPrazo:')}`;
-$('btWhats').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Oi, Débora! Vim pelo seu link da bio.')}`;
 </script>
 <script>window.goatcounter = { path: (p) => location.host + p };</script>
 <script data-goatcounter="https://deboradominique.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
